@@ -116,6 +116,12 @@ services:
 docker compose -f docker-compose.yml -f compose.override.yml up -d
 ```
 
+### Zoraxy
+
+On the proxy host's *Advance Settings*, switch **WebSocket Custom Headers** on. Agents authenticate the WebSocket upgrade with an `Authorization` header, and without this option Zoraxy does not copy it to the upstream connection: every agent then gets a 401 and the log says "the server refuses this agent's identity".
+
+If agents connect but drop every 90 seconds (`no frame from the server`), the proxy relays only data frames. Update the agents to 0.10.2 or later: the server then sends a keepalive as a data frame next to the WebSocket ping.
+
 ## Upgrade
 
 1. Read the [release notes]({{releasesUrl}}) and take a backup (below).
