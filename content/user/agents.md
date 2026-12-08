@@ -29,6 +29,8 @@ Set these as environment variables on the same command.
 | `CROUSTYPATCH_FORCE=1` | Enrol again even if already enrolled (implied when a token is given) |
 | `CROUSTYPATCH_DRY_RUN=1` | Install an agent that only logs what it would do |
 
+To enrol many machines from a playbook, see [Install agents with Ansible](/docs/ansible/).
+
 ## Push or pull?
 
 - **Pull** (default): the agent opens a persistent, encrypted WebSocket to the server. The server can send an order instantly (a critical patch, a scan) and the agent never exposes a port.
